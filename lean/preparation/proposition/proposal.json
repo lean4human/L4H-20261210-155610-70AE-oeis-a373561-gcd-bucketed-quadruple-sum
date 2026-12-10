@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a nonnegative integer $n$",
+      "id": "index-domain",
+      "lean_fragment": "∀ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(n)=\\frac{n^3(n+1)(2n+1)}{6}$",
+      "id": "closed-form",
+      "lean_fragment": "(n : ℤ) ^ 3 * (n + 1) * (2 * n + 1) / 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f(x,y,z)=x^2+y^2-z^2$",
+      "id": "signed-summand",
+      "lean_fragment": "def a373561Summand (x y z : ℕ) : ℤ := (x : ℤ) ^ 2 + (y : ℤ) ^ 2 - (z : ℤ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each index ranges from $1$ through $n$, inclusive.",
+      "id": "inclusive-ranges",
+      "lean_fragment": "(∑ k ∈ Icc 1 n, ∑ z ∈ Icc 1 n, ∑ y ∈ Icc 1 n, ∑ x ∈ Icc 1 n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{k=1}^{n}\\sum_{z=1}^{n}\\sum_{y=1}^{n}\\sum_{x=1}^{n}\\bigl[\\gcd(\\lvert f(x,y,z)\\rvert,n)=k\\bigr]\\,f(x,y,z)=a(n).$$",
+      "id": "indicator-and-equality",
+      "lean_fragment": "    (∑ k ∈ Icc 1 n, ∑ z ∈ Icc 1 n, ∑ y ∈ Icc 1 n, ∑ x ∈ Icc 1 n,\n      if Nat.gcd (a373561Summand x y z).natAbs n = k then a373561Summand x y z else 0) =\n      (n : ℤ) ^ 3 * (n + 1) * (2 * n + 1) / 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $n=0$ the sums are empty and equal $0$.",
+      "id": "empty-sums-at-zero",
+      "lean_fragment": "(∑ k ∈ Icc 1 n, ∑ z ∈ Icc 1 n, ∑ y ∈ Icc 1 n, ∑ x ∈ Icc 1 n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n>0$ the convention gives $\\gcd(0,n)=n$.",
+      "id": "zero-summand-gcd",
+      "lean_fragment": "if Nat.gcd (a373561Summand x y z).natAbs n = k then a373561Summand x y z else 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2dfcdb68d2bdcb5209e2d40924b209c3383c473f",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes all four inclusive sums over natural indices, uses the magnitude for the gcd, and states equality in the integers with the published closed form, including the zero index.",
+      "credit": "Mats Granvik proposed the conjecture in OEIS A373561 on 10 June 2024. Trureturing supplies the complete formal proof at the pinned declaration D5.S3.Factorization.A373561.a373561.",
+      "motivation": "OEIS A373561 asks whether a signed quadratic sum grouped by greatest common divisor agrees with the closed form of the sequence at every nonnegative index.",
+      "statement": "For a nonnegative integer $n$, let $a(n)=\\frac{n^3(n+1)(2n+1)}{6}$ be the term of OEIS A373561 at index $n$, and set $f(x,y,z)=x^2+y^2-z^2$. Prove that for all such $n$,\n\n$$\\sum_{k=1}^{n}\\sum_{z=1}^{n}\\sum_{y=1}^{n}\\sum_{x=1}^{n}\\bigl[\\gcd(\\lvert f(x,y,z)\\rvert,n)=k\\bigr]\\,f(x,y,z)=a(n).$$",
+      "title": "Granvik’s conjecture on the quadruple sum grouped by greatest common divisor in OEIS A373561"
+    },
+    "zh": {
+      "contribution": "冻结目标在自然数上给出四个包含端点的求和区间，仅在求最大公约数时取绝对值，保留被加项的符号，并在整数中断言四重和等于原文闭式。下标包括零。",
+      "credit": "Mats Granvik 于 2024 年 6 月 10 日在 OEIS A373561 提出猜想。Trureturing 的固定 Lean 声明 D5.S3.Factorization.A373561.a373561 给出完整证明。",
+      "motivation": "OEIS A373561 询问，对每个非负整数下标，按最大公约数分组的带符号二次式四重和是否等于数列闭式。",
+      "statement": "对非负整数 $n$，记 $a(n)=\\frac{n^3(n+1)(2n+1)}{6}$ 为 OEIS A373561 的第 $n$ 项，并令 $f(x,y,z)=x^2+y^2-z^2$。证明对每个非负整数 $n$，都有\n\n$$\\sum_{k=1}^{n}\\sum_{z=1}^{n}\\sum_{y=1}^{n}\\sum_{x=1}^{n}\\bigl[\\gcd(\\lvert f(x,y,z)\\rvert,n)=k\\bigr]\\,f(x,y,z)=a(n).$$",
+      "title": "Granvik 关于 OEIS A373561 最大公约数分组四重和的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155610-70AE-oeis-a373561-gcd-bucketed-quadruple-sum",
+  "review_scope": {
+    "boundary_cases": "The ranges are empty at zero. For positive n the gcd of a zero summand with n is n, and negative summands retain their sign in the total.",
+    "correspondence": {
+      "conclusion": "The quadruple sum equals the published integer quotient of n cubed times n+1 times 2n+1 by six at every index.",
+      "correspondence": "Target binds n over ℕ, uses four Finset.Icc intervals, and converts the signed summand to a natural magnitude only in the gcd. The conditional selects the same signed value as the bracket in the source.",
+      "definitions": "The signed quadratic is an integer, its magnitude is used in the gcd equality, and the indicator multiplies the signed quadratic by one or zero.",
+      "hypotheses": "The modulus and sequence index are the same nonnegative integer. The four summation indices range independently over the inclusive interval from one to n.",
+      "reviewer": "site-review--liYvkqmRyOY3pAkMjyXRJGy9AICFaAc-klCIkWY5Q4",
+      "scope": "The entry contains one conjecture for the quadratic summand. The alternate square-sum form describes the same sequence, the generating function is supplied as data, and A368197 is a cross-reference.",
+      "source_statement": "OEIS A373561 FORMULA line 3 gives the conjectured gcd-grouped quadruple sum. FORMULA line 1 names the closed form and OFFSET gives the initial index zero."
+    },
+    "dependencies": "The target uses Mathlib finite intervals, finite sums, integer magnitude, natural gcd and integer division. Its statement has no dependency on the separate Trureturing proof.",
+    "domains": "The modulus and each finite-sum index are natural numbers. The signed quadratic, the finite sum and the value on the right are integers.",
+    "nonvacuity": "The universal domain includes all positive indices, and the single triple at n = 1 contributes one to the only bucket.",
+    "preparer": "site-publication-2dfcdb68d2bdcb5209e2d40924b209c3383c473f",
+    "reviewer": "site-review--liYvkqmRyOY3pAkMjyXRJGy9AICFaAc-klCIkWY5Q4",
+    "source_sha256": "9fc33a67e2f5c7ee72b69555a48b62b8352bdeb25a662ea0301c4bcde4796914",
+    "target_digest": "2b40e077f1c7f107f866bb757df13dfc8ffee391ddefadf2238c1359f52abbbd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mats Granvik"
+    ],
+    "locator": "OEIS A373561, FORMULA, third line marked “Conjecture” and first line giving the closed form. OFFSET starts at 0, and the second MATHEMATICA example starts at 0.",
+    "path": "README.md",
+    "prior_credit": "Mats Granvik posed the identity in OEIS A373561 in 2024. Trureturing proves the full identity for every natural index in D5.S3.Factorization.A373561.a373561.",
+    "revision": "2dfcdb68d2bdcb5209e2d40924b209c3383c473f",
+    "sha256": "9fc33a67e2f5c7ee72b69555a48b62b8352bdeb25a662ea0301c4bcde4796914"
+  },
+  "source_digest": "9fc33a67e2f5c7ee72b69555a48b62b8352bdeb25a662ea0301c4bcde4796914",
+  "sources": {
+    "README.md": {
+      "sha256": "9fc33a67e2f5c7ee72b69555a48b62b8352bdeb25a662ea0301c4bcde4796914"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset\n\n/-- The signed summand in Granvik's OEIS A373561 conjecture. -/\ndef a373561Summand (x y z : ℕ) : ℤ := (x : ℤ) ^ 2 + (y : ℤ) ^ 2 - (z : ℤ) ^ 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (∑ k ∈ Icc 1 n, ∑ z ∈ Icc 1 n, ∑ y ∈ Icc 1 n, ∑ x ∈ Icc 1 n,\n      if Nat.gcd (a373561Summand x y z).natAbs n = k then a373561Summand x y z else 0) =\n      (n : ℤ) ^ 3 * (n + 1) * (2 * n + 1) / 6\n",
+    "state": "preparing",
+    "target_digest": "2b40e077f1c7f107f866bb757df13dfc8ffee391ddefadf2238c1359f52abbbd"
+  },
+  "target_id": "proposition"
+}
