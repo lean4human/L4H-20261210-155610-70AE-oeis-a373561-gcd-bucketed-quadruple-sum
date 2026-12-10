@@ -24,6 +24,30 @@
           "value": "这条恒等式给出按最大公约数分组的带符号四重和的闭式，并把它与前若干个正整数的平方和联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The ranges are empty at zero. For positive n the gcd of a zero summand with n is n, and negative summands retain their sign in the total.",
+        "correspondence": {
+          "conclusion": "The quadruple sum equals the published integer quotient of n cubed times n+1 times 2n+1 by six at every index.",
+          "correspondence": "Target binds n over ℕ, uses four Finset.Icc intervals, and converts the signed summand to a natural magnitude only in the gcd. The conditional selects the same signed value as the bracket in the source.",
+          "definitions": "The signed quadratic is an integer, its magnitude is used in the gcd equality, and the indicator multiplies the signed quadratic by one or zero.",
+          "hypotheses": "The modulus and sequence index are the same nonnegative integer. The four summation indices range independently over the inclusive interval from one to n.",
+          "reviewer": "site-review--liYvkqmRyOY3pAkMjyXRJGy9AICFaAc-klCIkWY5Q4",
+          "scope": "The entry contains one conjecture for the quadratic summand. The alternate square-sum form describes the same sequence, the generating function is supplied as data, and A368197 is a cross-reference.",
+          "source_statement": "OEIS A373561 FORMULA line 3 gives the conjectured gcd-grouped quadruple sum. FORMULA line 1 names the closed form and OFFSET gives the initial index zero."
+        },
+        "dependencies": "The target uses Mathlib finite intervals, finite sums, integer magnitude, natural gcd and integer division. Its statement has no dependency on the separate Trureturing proof.",
+        "domains": "The modulus and each finite-sum index are natural numbers. The signed quadratic, the finite sum and the value on the right are integers.",
+        "evidence": {
+          "audit_sha256": "07834047d2da988604d8264ce2d8b809efa665a53978bdc981baab449c471a3d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9ef3669c78d468a7c361de5b89b92cc271c88ba1ae16232b28e4899ffa555c59"
+        },
+        "nonvacuity": "The universal domain includes all positive indices, and the single triple at n = 1 contributes one to the only bucket.",
+        "preparer": "site-publication-2dfcdb68d2bdcb5209e2d40924b209c3383c473f",
+        "reviewer": "site-review--liYvkqmRyOY3pAkMjyXRJGy9AICFaAc-klCIkWY5Q4",
+        "source_sha256": "9fc33a67e2f5c7ee72b69555a48b62b8352bdeb25a662ea0301c4bcde4796914",
+        "target_digest": "2b40e077f1c7f107f866bb757df13dfc8ffee391ddefadf2238c1359f52abbbd"
+      },
       "source": {
         "authors": [
           "Mats Granvik"
@@ -34,7 +58,7 @@
         "revision": "2dfcdb68d2bdcb5209e2d40924b209c3383c473f",
         "sha256": "9fc33a67e2f5c7ee72b69555a48b62b8352bdeb25a662ea0301c4bcde4796914"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b40e077f1c7f107f866bb757df13dfc8ffee391ddefadf2238c1359f52abbbd"
     }
   }
