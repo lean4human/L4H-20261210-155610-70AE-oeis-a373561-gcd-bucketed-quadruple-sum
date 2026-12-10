@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first OFFSET value is zero. Lean includes zero in ℕ and keeps that instance of the equality.",
+      "clause": "index-domain",
+      "conclusion": "The equality of the quadruple sum and the closed form is asserted for each bound index.",
+      "definitions": "The sequence index and the modulus of the gcd are both the same natural number n in the Lean target.",
+      "dependencies": "OEIS OFFSET and the second MATHEMATICA listing fix the index convention. The target uses Lean’s natural numbers.",
+      "hypotheses": "Nonnegativity is built into ℕ, and the binder has no additional premise.",
+      "nonvacuity": "The binder includes positive indices such as n = 1, for which each of the four ranges contains one index.",
+      "quantifiers": "The phrase “for all such n” in the opening paragraph is represented by the universal binder over natural numbers.",
+      "scope_and_credit": "The domain comes from Mats Granvik’s OEIS A373561 entry, and the pinned Trureturing theorem quantifies over the same domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the numerator vanishes, and integer division of zero by six yields the sequence value zero.",
+      "clause": "closed-form",
+      "conclusion": "The Lean expression is the right-hand side of the same equality as the occurrence of a(n) in the display.",
+      "definitions": "The printed quotient uses n cubed, the factors n+1 and 2n+1, and denominator six. The Lean expression places these operations in ℤ.",
+      "dependencies": "FORMULA line 2 gives n squared times A000330(n). That alternate square-sum form makes the printed division exact.",
+      "hypotheses": "The closed form is defined at each natural index in the source and requires no positivity assumption.",
+      "nonvacuity": "At n = 1 the numerator equals six, so the closed-form expression gives the first positive value in the source.",
+      "quantifiers": "The right-hand side is a value attached to each index from the outer universal quantifier.",
+      "scope_and_credit": "The formulas belong to OEIS A373561. The fixed Trureturing declaration proves the equality with this particular quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integers preserve negative values such as f(1,1,2) = -2 and permit zero such as f(3,4,5) = 0.",
+      "clause": "signed-summand",
+      "conclusion": "The selected summand is exactly f as a signed integer, and this is the value added to the sum.",
+      "definitions": "The three arguments are cast to ℤ before the squaring and subtraction, giving x squared plus y squared minus z squared.",
+      "dependencies": "Target imports Mathlib and specifies all casts explicitly in the summand definition.",
+      "hypotheses": "The source permits signed results from the summand. The inclusive bounds on the inputs come from the finite sums.",
+      "nonvacuity": "For n at least two, the admissible triple (1,1,2) exercises actual integer subtraction with a negative result.",
+      "quantifiers": "The summand takes x, y and z from the three innermost natural-index binders for each natural modulus.",
+      "scope_and_credit": "The quadratic is the one in Mats Granvik’s FORMULA line 3 and agrees with the fixed upstream definition at line 22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the lower endpoint exceeds the upper endpoint. At one each interval is the singleton containing one.",
+      "clause": "inclusive-ranges",
+      "conclusion": "The four finite sums add one conditional integer contribution for each choice of k, z, y and x in those intervals.",
+      "definitions": "Each summation uses Finset.Icc 1 n at natural indices, representing both endpoints of the indicated range.",
+      "dependencies": "Finset.Icc and the Mathlib finite-sum notation express both the interval and its iterated sum.",
+      "hypotheses": "The intervals depend only on n, with the gcd equality used later inside the summand as a selection condition.",
+      "nonvacuity": "For every positive n the endpoints occur in the range, so each of the four binders has admissible inputs.",
+      "quantifiers": "The four nested binders occur in the original order k, z, y, x under the universal binder for n.",
+      "scope_and_credit": "The four bounds are copied from the four Sum expressions in the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the intervals are empty. For positive n a zero summand belongs to the bucket k = n and contributes zero.",
+      "clause": "indicator-and-equality",
+      "conclusion": "The resulting integer-valued quadruple sum is asserted equal to the published closed form. This is the positive proposition posed by the conjecture.",
+      "definitions": "Nat.gcd receives the natural magnitude of the signed summand, and if-then-else implements the Iverson bracket by returning the signed summand or zero.",
+      "dependencies": "The target uses Int.natAbs, Nat.gcd and the decidable equality of naturals inside the four Finset sums.",
+      "hypotheses": "The bucket is selected by gcd equal to k. A negative or zero value of f is admissible under the same selection rule.",
+      "nonvacuity": "At n = 1 the single triple has signed value one and gcd one, so the true branch contributes a nonzero integer.",
+      "quantifiers": "For every natural n the equality uses four finite binders. The predicate is evaluated at each bound k, z, y and x.",
+      "scope_and_credit": "Mats Granvik stated this equality in OEIS. The separate pinned Trureturing declaration proves all of it, including zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OEIS OFFSET and the second MATHEMATICA loop establish zero as the first index of the computation.",
+      "clause": "empty-sums-at-zero",
+      "conclusion": "The left side at zero is the integer zero, matching the closed form at the zero index.",
+      "definitions": "On natural indices Icc 1 0 is empty and the sum over an empty finite set is its additive identity.",
+      "dependencies": "This interpretation uses Mathlib’s natural finite intervals and the standard definition of the empty finite sum.",
+      "hypotheses": "No premise excludes zero. The empty ranges determine the sum at that index.",
+      "nonvacuity": "The empty computation is one boundary instance within a statement that also includes every positive n.",
+      "quantifiers": "The universal binder includes n equal to zero, so the boundary case is within the asserted identity.",
+      "scope_and_credit": "The zero-index convention is documented by OEIS and is covered in the frozen target and fixed Trureturing theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 there are no admissible index triples. At positive n a zero gcd argument is well-defined.",
+      "clause": "zero-summand-gcd",
+      "conclusion": "A zero summand is assigned to bucket n and contributes the signed value zero in the selected branch.",
+      "definitions": "The magnitude of the zero integer is zero, and the natural gcd of zero and n equals n.",
+      "dependencies": "The calculation of gcd with zero follows the standard convention implemented by Nat.gcd.",
+      "hypotheses": "Positivity ensures that bucket n lies in Icc 1 n. The displayed fact describes the convention inside the full target.",
+      "nonvacuity": "The triple (3,4,5) at n = 5 is an admissible zero summand and selects the fifth bucket.",
+      "quantifiers": "For any positive modulus this consequence applies at every bound triple whose summand is zero.",
+      "scope_and_credit": "The convention explicates the GCD in the OEIS formula and its Lean translation without adding a separate proof obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ef3669c78d468a7c361de5b89b92cc271c88ba1ae16232b28e4899ffa555c59",
+  "repository": "lean4human/L4H-20261210-155610-70AE-oeis-a373561-gcd-bucketed-quadruple-sum",
+  "reviewer_operation": "site-review--liYvkqmRyOY3pAkMjyXRJGy9AICFaAc-klCIkWY5Q4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README contains the closed form, the universal claim, the signed quadratic, the four inclusive bounds and the indicator conventions. Each clause anchors the original wording or formula and a verbatim Lean fragment. The OEIS FORMULA and OFFSET and the calculation starting from zero cover the entire conjecture. The square-sum restatement, generating function, software examples and cross-references add no independently posed subquestion. The fixed Trureturing result is credited as a later proof of exactly this target.",
+  "source_digest": "9fc33a67e2f5c7ee72b69555a48b62b8352bdeb25a662ea0301c4bcde4796914",
+  "target_id": "proposition"
+}
