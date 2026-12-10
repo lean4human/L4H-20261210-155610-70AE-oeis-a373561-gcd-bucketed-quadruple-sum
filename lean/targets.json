@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155610-70AE-oeis-a373561-gcd-bucketed-quadruple-sum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a nonnegative integer $n$, let $a(n)=\\frac{n^3(n+1)(2n+1)}{6}$ be the term of OEIS A373561 at index $n$, and set $f(x,y,z)=x^2+y^2-z^2$. Prove that for all such $n$,\n\n$$\\sum_{k=1}^{n}\\sum_{z=1}^{n}\\sum_{y=1}^{n}\\sum_{x=1}^{n}\\bigl[\\gcd(\\lvert f(x,y,z)\\rvert,n)=k\\bigr]\\,f(x,y,z)=a(n).$$",
+          "title": "Granvik’s conjecture on the quadruple sum grouped by greatest common divisor in OEIS A373561",
+          "value": "The identity evaluates a signed sum grouped by greatest common divisor and relates its closed form to the sum of the first squares."
+        },
+        "zh": {
+          "statement": "对非负整数 $n$，记 $a(n)=\\frac{n^3(n+1)(2n+1)}{6}$ 为 OEIS A373561 的第 $n$ 项，并令 $f(x,y,z)=x^2+y^2-z^2$。证明对每个非负整数 $n$，都有\n\n$$\\sum_{k=1}^{n}\\sum_{z=1}^{n}\\sum_{y=1}^{n}\\sum_{x=1}^{n}\\bigl[\\gcd(\\lvert f(x,y,z)\\rvert,n)=k\\bigr]\\,f(x,y,z)=a(n).$$",
+          "title": "Granvik 关于 OEIS A373561 最大公约数分组四重和的猜想",
+          "value": "这条恒等式给出按最大公约数分组的带符号四重和的闭式，并把它与前若干个正整数的平方和联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mats Granvik"
+        ],
+        "locator": "OEIS A373561, FORMULA, third line marked “Conjecture” and first line giving the closed form. OFFSET starts at 0, and the second MATHEMATICA example starts at 0.",
+        "path": "README.md",
+        "prior_credit": "Mats Granvik posed the identity in OEIS A373561 in 2024. Trureturing proves the full identity for every natural index in D5.S3.Factorization.A373561.a373561.",
+        "revision": "2dfcdb68d2bdcb5209e2d40924b209c3383c473f",
+        "sha256": "9fc33a67e2f5c7ee72b69555a48b62b8352bdeb25a662ea0301c4bcde4796914"
+      },
+      "state": "preparing",
+      "target_digest": "2b40e077f1c7f107f866bb757df13dfc8ffee391ddefadf2238c1359f52abbbd"
+    }
+  }
 }
